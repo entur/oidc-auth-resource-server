@@ -20,7 +20,22 @@ updates:
   - package-ecosystem: "gradle"
     directory: "/"
     groups:
+      # Not auto-merged by Freyja even as minor/patch, so kept apart to avoid
+      # holding back the rest.
+      # Pre-release version: spock's -groovy-N.N suffix. No repository metadata: spotbugs.
+      # Keep patterns and exclude-patterns below identical.
+      minor-and-patch-manual-review:
+        patterns:
+          - "com.github.spotbugs*"
+          - "org.spockframework*"
+        applies-to: version-updates
+        update-types:
+          - "minor"
+          - "patch"
       minor-and-patch:
+        exclude-patterns:
+          - "com.github.spotbugs*"
+          - "org.spockframework*"
         applies-to: version-updates
         update-types:
           - "minor"
